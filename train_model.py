@@ -32,7 +32,7 @@ FEATURE_COLUMNS = [
 
 
 # Load dataset
-data = pd.read_csv("dataset/cleaned_url_features.csv")
+data = pd.read_csv("cleaned_url_features.csv")
 
 data = data.dropna(subset=["URL", "ClassLabel"])
 data = data.drop_duplicates(subset=["URL"])
