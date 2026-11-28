@@ -1,42 +1,104 @@
 # PhishGuard AI – AI-Powered Phishing Website Detection
 
-PhishGuard AI is a machine learning-based web application designed to identify potentially phishing and legitimate website URLs. It uses a trained Random Forest classifier, URL feature extraction, and Google Safe Browsing integration to help analyze suspicious websites.
+PhishGuard AI is a machine learning-based web application designed to identify potentially phishing and legitimate website URLs. It uses a trained Random Forest classifier, URL feature extraction, and Google Safe Browsing integration to analyze suspicious websites.
 
-The application provides separate admin and regular user accounts, URL scanning, scan history, threat analysis, and security monitoring.
+The application provides separate administrator and regular user accounts, URL scanning, scan history, threat analysis, and security monitoring.
 
-## Features
+## 1. Project Overview
 
-- **AI-Based URL Detection:** Classifies URLs as Phishing or Legitimate using a trained Random Forest model.
-- **URL Feature Extraction:** Extracts URL characteristics for machine learning analysis.
-- **User Authentication:** Supports user registration, login, and logout.
-- **Password Security:** Uses bcrypt password hashing.
-- **Role-Based Access:** Supports regular users and administrators.
-- **URL Scanner:** Allows users to analyze website URLs.
-- **Scan History:** Users can view their own scan records.
-- **Admin Monitoring:** Administrators can view scan records from all users, including usernames.
-- **Threat Analysis:** Provides information about detected threats.
-- **Google Safe Browsing:** Integrates external URL threat checking when configured.
-- **API Support:** Provides an API endpoint for URL scanning.
-- **HTTPS:** Supports secure local access using mkcert certificates.
-- **Security Controls:** Includes CSRF protection, login rate limiting, and secure session cookie settings.
+Phishing websites are designed to trick users into sharing sensitive information such as login credentials and personal details.
 
-## Technologies Used
+PhishGuard AI helps identify potentially harmful websites by analyzing URL characteristics and applying a trained machine learning model.
 
-| Category | Technologies |
+The application provides a web-based interface where users can submit URLs and view their scan results.
+
+## 2. Features
+
+### User Management
+- User registration and login.
+- Separate administrator and regular user roles.
+- Secure password hashing.
+- Session-based authentication.
+- Protected application pages.
+
+### URL Scanning
+- Accepts website URLs for analysis.
+- Extracts URL-based features.
+- Predicts whether a URL is potentially phishing or legitimate.
+- Displays prediction results, confidence, and risk information.
+- Integrates Google Safe Browsing for additional threat checking.
+
+### Scan History
+- Stores URL scanning records in MongoDB.
+- Allows regular users to view their own scan history.
+- Allows administrators to view scan records from different users.
+- Displays usernames associated with scan records.
+
+### Dashboard and Monitoring
+- Displays application statistics.
+- Provides threat analysis information.
+- Includes threat intelligence information.
+- Provides API documentation.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| Programming Language | Python |
-| Backend | Flask |
-| Frontend | HTML, CSS |
-| Database | MongoDB |
-| Machine Learning | Random Forest Classifier |
-| Data Processing | Pandas, NumPy |
-| Machine Learning Library | Scikit-learn |
-| Model Storage | Joblib |
-| Authentication | Flask-Bcrypt |
-| Security | Flask-WTF, Flask-Limiter |
-| External Security Service | Google Safe Browsing API |
+| Python | Main programming language |
+| Flask | Web application framework |
+| HTML | Web page structure |
+| CSS | User interface styling |
+| MongoDB | Database management |
+| PyMongo | MongoDB connectivity |
+| Scikit-learn | Machine learning |
+| Random Forest | URL classification |
+| Pandas | Dataset processing |
+| Joblib | Model loading and storage |
+| Flask-Bcrypt | Password hashing |
+| Flask-WTF | CSRF protection |
+| Flask-Limiter | Login rate limiting |
+| Google Safe Browsing API | Additional website threat checking |
+| mkcert | Local HTTPS certificate generation |
 
-## Project Structure
+## 4. Machine Learning Model
+
+PhishGuard AI uses a trained Random Forest classifier to classify website URLs.
+
+The model analyzes 16 URL-based features:
+
+1. URL length
+2. IP address presence
+3. Dot count
+4. HTTPS flag
+5. URL entropy
+6. Token count
+7. Subdomain count
+8. Query parameter count
+9. TLD length
+10. Path length
+11. Hyphen presence in domain
+12. Number of digits
+13. TLD popularity
+14. Suspicious file extension
+15. Domain name length
+16. Percentage of numeric characters
+
+### Classification
+
+| Model Class | Prediction |
+|---|---|
+| 0 | Phishing |
+| 1 | Legitimate |
+
+The trained model is stored in:
+
+`models/phishing_model.pkl`
+
+The application loads this model to predict the category of submitted URLs.
+
+**Note:** Machine learning predictions are not guaranteed to identify every phishing website.
+
+## 5. Project Structure
 
 ```text
 AI-Phishing-Website-Detection/
@@ -70,133 +132,112 @@ AI-Phishing-Website-Detection/
 ├── test_model.py
 ├── web_app.py
 ├── requirements.txt
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-## Machine Learning Model
+## 6. Installation and Setup
 
-PhishGuard AI uses a trained Random Forest classifier to classify website URLs.
+Follow these steps to run the project locally.
 
-The model uses 16 URL-based features, including:
-
-- URL length
-- IP address presence
-- Number of dots
-- HTTPS indicator
-- URL entropy
-- Token count
-- Subdomain count
-- Query parameter count
-- TLD length
-- Path length
-- Hyphen presence in domain
-- Number of digits
-- TLD popularity
-- Suspicious file extension
-- Domain name length
-- Percentage of numeric characters
-
-### Model Classification
-
-| Class | Prediction |
-|---|---|
-| 0 | Phishing |
-| 1 | Legitimate |
-
-The model is stored in `models/phishing_model.pkl`.
-
-Predictions are based on the trained model and should not be treated as a guarantee that a website is safe.
-
-## Installation and Setup
-
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/Bhuvana-636245/AI-Phishing-Website-Detection.git
 ```
 
-Navigate into the project folder:
+Navigate to the project directory:
 
 ```bash
 cd AI-Phishing-Website-Detection
 ```
 
-### 2. Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate the virtual environment in Windows PowerShell:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+### Step 3: Install Dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
 ```
 
-### 4. Configure Environment Variables
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Configure Environment Variables
 
 Create a `.env` file in the project root directory.
 
-Add the following configuration:
+Use `.env.example` as a reference and configure the required values:
 
 ```env
 FLASK_SECRET_KEY=replace_with_a_random_secret_key
-MONGO_URI=replace_with_your_mongodb_connection_string
-ADMIN_EMAIL=your_admin_email@example.com
-GOOGLE_SAFE_BROWSING_API_KEY=your_google_api_key
+MONGO_URI=mongodb://localhost:27017/
+ADMIN_EMAIL=admin@example.com
+GOOGLE_SAFE_BROWSING_API_KEY=replace_with_your_api_key
 COOKIE_SECURE=true
 ```
 
+Replace the example values with your own configuration.
+
 **Important:**
-- Replace the placeholder values with your own configuration.
-- A valid MongoDB connection string is required.
-- `FLASK_SECRET_KEY` and `MONGO_URI` are required.
-- `ADMIN_EMAIL` must be configured before creating the administrator account.
-- Configure a Google Safe Browsing API key to enable the external checking integration.
-- Never upload `.env` or expose API keys, passwords, or private credentials on GitHub.
+- Use a valid MongoDB connection string.
+- Configure a strong Flask secret key.
+- Provide a valid Google Safe Browsing API key if using that integration.
+- Never upload your actual `.env` file to GitHub.
 
-### 5. Generate Local HTTPS Certificates
+The application uses the MongoDB database named `PhishGuardAI`.
 
-Install mkcert and install its local certificate authority:
+### Step 5: Configure Local HTTPS
 
-```bash
+The application supports HTTPS during local development using mkcert.
+
+Install mkcert on your system and run:
+
+```powershell
 mkcert -install
 ```
 
-Create a certificates directory:
+Create the certificate directory:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path certs
 ```
 
-Generate certificates:
+Generate the local certificates:
 
 ```powershell
 mkcert -cert-file certs/localhost.pem -key-file certs/localhost-key.pem localhost 127.0.0.1 ::1
 ```
 
-The application uses these certificates for local HTTPS.
+The generated certificates are stored inside the `certs` directory.
 
-### 6. Create the Administrator Account
+### Step 6: Create the Administrator Account
 
 Run:
 
-```bash
+```powershell
 flask --app web_app create-admin
 ```
 
-Follow the prompts to enter the configured administrator email, password, and username.
+Follow the prompts to configure the administrator username and password.
 
-### 7. Start the Application
+The administrator email must match the configured `ADMIN_EMAIL`.
 
-Run:
+### Step 7: Run the Application
+
+Start the Flask application:
 
 ```bash
 python web_app.py
@@ -204,11 +245,9 @@ python web_app.py
 
 Open the application in your browser:
 
-```text
-https://127.0.0.1:5001
-```
+`https://127.0.0.1:5001`
 
-## Application Modules
+## 7. Application Modules
 
 | Module | Description |
 |---|---|
@@ -220,36 +259,37 @@ https://127.0.0.1:5001
 | API Documentation | Provides information about the scanning API. |
 | About | Displays project information. |
 
-## Database
+## 8. Database
 
 The application uses MongoDB with the database name:
 
 `PhishGuardAI`
 
-The database contains collections for:
+The database manages information related to:
 
-- Users
-- Scan History
-- Threat Reports
-- Security Alerts
+- User accounts
+- URL scan history
+- Threat reports
+- Security alerts
 
 User account information and scan records are managed through the database.
 
-## Security
+## 9. Security Measures
 
 PhishGuard AI incorporates several security measures:
 
-- Password hashing using bcrypt.
+- Password hashing using Flask-Bcrypt.
 - CSRF protection using Flask-WTF.
 - Login rate limiting using Flask-Limiter.
 - Secure session cookie configuration.
 - Environment-based configuration for sensitive values.
 - Role-based access control.
 - HTTPS support for local development.
+- Protection of authenticated application pages.
 
 The built-in Flask development server is intended for local development and testing, not production deployment.
 
-## Future Enhancements
+## 10. Future Enhancements
 
 - Improve phishing detection using additional datasets.
 - Enhance model performance and evaluation.
@@ -257,14 +297,18 @@ The built-in Flask development server is intended for local development and test
 - Improve reporting and visualization.
 - Deploy the application using a production-ready hosting environment.
 
-## Disclaimer
+## 11. Disclaimer
 
-This project is developed for educational and cybersecurity research purposes. Machine learning predictions and external threat checks may not identify every malicious website. Users should exercise caution when visiting unfamiliar websites.
+PhishGuard AI is developed for educational and research purposes.
 
-## Author
+The application provides automated URL analysis to help identify potentially suspicious websites. Its predictions should not be treated as a guarantee that a website is safe or malicious.
+
+Users should exercise caution when accessing unfamiliar websites and sharing sensitive information.
+
+## 12. Author
 
 **Bhuvana G N**
 
 B.Tech – Information Security
 
-GitHub: [Bhuvana-636245](https://github.com/Bhuvana-636245)
+GitHub: https://github.com/Bhuvana-636245
