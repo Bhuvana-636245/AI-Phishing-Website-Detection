@@ -1,0 +1,103 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}API Documentation | PhishGuard AI{% endblock %}
+{% block page_heading %}API Documentation{% endblock %}
+{% block content %}
+
+<section class="page-intro">
+    <div>
+        <h2>API Documentation Guide</h2>
+        <p>Integrate PhishGuard AI URL detection into other applications.</p>
+    </div>
+</section>
+
+<section class="api-overview">
+    <h3>URL Scanning API</h3>
+    <p>
+        The API accepts a URL through a JSON request and returns the
+        machine-learning prediction, risk level and confidence score.
+    </p>
+
+    <div class="api-endpoint">
+        <span class="method-badge">POST</span>
+        <code>/api/scan</code>
+    </div>
+</section>
+
+<section class="api-section">
+    <h3>1. Request Headers</h3>
+    <pre><code>Content-Type: application/json</code></pre>
+</section>
+
+<section class="api-section">
+    <h3>2. Request Body</h3>
+    <p>Send the URL in JSON format.</p>
+
+    <pre><code>{
+    "url": "https://example.com"
+}</code></pre>
+</section>
+
+<section class="api-section">
+    <h3>3. Example Response</h3>
+
+    <pre><code>{
+    "url": "https://example.com",
+    "prediction": "Legitimate",
+    "class_id": 1,
+    "risk_level": "Low",
+    "confidence": 98.5,
+    "timestamp": "2026-11-24T12:00:00+00:00"
+}</code></pre>
+
+    <p class="api-warning">
+        Example response only. Actual predictions and confidence values
+        depend on the submitted URL and model output.
+    </p>
+</section>
+
+<section class="api-section">
+    <h3>4. JavaScript Integration</h3>
+
+    <pre><code>fetch("/api/scan", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        url: "https://example.com"
+    })
+})
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.error(error));</code></pre>
+</section>
+
+<section class="api-section">
+    <h3>5. Error Handling</h3>
+
+    <pre><code>{
+    "error": "Please enter a complete domain name."
+}</code></pre>
+
+    <p>
+        Invalid requests return an error message in JSON format.
+    </p>
+</section>
+
+<section class="api-note">
+    <h3>API Availability</h3>
+    <p>
+        This API currently runs on the local Flask application.
+        It is not publicly accessible until the application is securely
+        deployed to a server.
+    </p>
+    <p>
+        The API analyzes URL features without opening or visiting
+        the submitted website.
+    </p>
+</section>
+
+{% endblock %}
+```

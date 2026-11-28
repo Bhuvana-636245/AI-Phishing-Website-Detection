@@ -6,12 +6,11 @@ from collections import Counter
 
 def extract_url_features(url):
 
-    if not url.startswith(("http://", "https://")):
-        url = "http://" + url
+    url = str(url)
 
     parsed = urlparse(url)
 
-    domain = parsed.hostname or ""
+    domain = parsed.netloc or ""
     path = parsed.path or ""
     query = parsed.query or ""
 
@@ -22,7 +21,7 @@ def extract_url_features(url):
 
     # 2. IP address detection
     features["has_ip_address"] = int(
-        bool(re.match(r"^\d{1,3}(\.\d{1,3}){3}$", domain))
+        bool(re.search(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)", url))
     )
 
     # 3. Dot count
@@ -41,21 +40,17 @@ def extract_url_features(url):
 
     # 6. Token count
     features["token_count"] = len(
-        re.findall(r"[a-zA-Z0-9]+", url)
+        re.split(r"[./?&=]", url)
     )
 
     # 7. Subdomain count
-    features["subdomain_count"] = max(
-        0, len(domain.split(".")) - 2
-    )
+    features["subdomain_count"] = len(domain.split(".")) - 2
 
     # 8. Query parameter count
     features["query_param_count"] = len(query.split("&"))
 
     # 9. TLD length
-    features["tld_length"] = (
-        len(domain.split(".")[-1]) if "." in domain else 0
-    )
+    features["tld_length"] = len(domain.split(".")[-1])
 
     # 10. Path length
     features["path_length"] = len(path)
@@ -70,24 +65,27 @@ def extract_url_features(url):
 
     # 13. TLD popularity
     popular_tlds = ["com", "net", "org", "edu", "gov"]
-    tld = domain.split(".")[-1].lower() if domain else ""
+    tld = domain.split(".")[-1].lower()
 
     features["tld_popularity"] = int(tld in popular_tlds)
 
     # 14. Suspicious file extension
     features["suspicious_file_extension"] = int(
-        bool(re.search(r"\.(exe|zip|scr|bat|php)$", path.lower()))
+        path.lower().endswith(
+            ("exe", "zip", "bin", "apk", "cmd", "js")
+        )
     )
 
     # 15. Domain name length
     features["domain_name_length"] = (
-        len(domain.split(".")[0]) if domain else 0
+        len(domain.split(".")[-2])
+        if "." in domain else len(domain)
     )
 
     # 16. Percentage of numeric characters
     features["percentage_numeric_chars"] = (
         sum(char.isdigit() for char in url) / len(url) * 100
-        if url else 0
+        if url else 0.0
     )
 
     return features

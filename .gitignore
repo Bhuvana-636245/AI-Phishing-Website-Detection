@@ -1,7 +1,36 @@
-__pycache__/
-*.pyc
-.venv/
-venv/
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
+
+# HTTPS certificates and private keys
+certs/
+*.pem
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Testing cache
+.pytest_cache/
+
+# IDE files
+.idea/
+
+# Operating system files
 .DS_Store
+# Local scan history and backups
+scan_history.json
+scan_history_backup.json
+web_app_backup.py
+# Old model backup
+models/phishing_model_backup.pkl
+dataset/url_features_extracted1.csv

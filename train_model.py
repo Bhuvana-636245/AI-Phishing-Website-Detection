@@ -3,14 +3,15 @@ import joblib
 import os
 
 from urllib.parse import urlparse
-from feature_extraction import extract_url_features
-
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix
+)
 
-
-# Feature order
+# 1. Define URL features
 FEATURE_COLUMNS = [
     "url_length",
     "has_ip_address",
@@ -30,37 +31,33 @@ FEATURE_COLUMNS = [
     "percentage_numeric_chars"
 ]
 
-
-# Load dataset
-data = pd.read_csv("cleaned_url_features.csv")
+# 2. Load dataset
+data = pd.read_csv("dataset/cleaned_url_features.csv")
 
 data = data.dropna(subset=["URL", "ClassLabel"])
 data = data.drop_duplicates(subset=["URL"])
 
-# Extract hostname
+# 3. Separate features and labels
+X = data[FEATURE_COLUMNS]
+y = data["ClassLabel"].astype(int)
+
+# 4. Extract hostname for grouped splitting
 def get_hostname(url):
     try:
-        return urlparse(str(url)).hostname
+        url = str(url)
+
+        if "://" not in url:
+            url = "//" + url
+
+        return urlparse(url).hostname or url
+
     except ValueError:
-        return None
+        return str(url)
 
 
-data["hostname"] = data["URL"].apply(get_hostname)
-data = data.dropna(subset=["hostname"])
+groups = data["URL"].apply(get_hostname)
 
-# Recalculate features using our feature extraction code
-print("Extracting URL features...")
-
-X = pd.DataFrame(
-    data["URL"].apply(extract_url_features).tolist()
-)
-
-X = X[FEATURE_COLUMNS]
-
-y = data["ClassLabel"]
-groups = data["hostname"]
-
-# Domain-based train-test split
+# 5. Split training and testing data
 splitter = GroupShuffleSplit(
     n_splits=1,
     test_size=0.2,
@@ -80,21 +77,23 @@ y_test = y.iloc[test_idx]
 print("Training records:", len(X_train))
 print("Testing records:", len(X_test))
 
-# Train model
+# 6. Create Random Forest model
 model = RandomForestClassifier(
     n_estimators=200,
     random_state=42,
     class_weight="balanced",
-    n_jobs=-1
+    n_jobs=1
 )
 
+# 7. Train model
 print("\nTraining model...")
 
 model.fit(X_train, y_train)
 
-# Evaluate
+# 8. Predict test data
 y_pred = model.predict(X_test)
 
+# 9. Evaluate model
 print("\nAccuracy:", accuracy_score(y_test, y_pred))
 
 print("\nClassification Report:")
@@ -103,9 +102,15 @@ print(classification_report(y_test, y_pred))
 print("\nConfusion Matrix:")
 print(confusion_matrix(y_test, y_pred))
 
-# Save model
+print("\nModel Classes:")
+print(model.classes_)
+
+# 10. Save trained model
 os.makedirs("models", exist_ok=True)
 
-joblib.dump(model, "models/phishing_model.pkl")
+joblib.dump(
+    model,
+    "models/phishing_model.pkl"
+)
 
-print("\nUpdated model saved successfully!")
+print("\nModel saved successfully!")

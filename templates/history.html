@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Scan History | PhishGuard AI{% endblock %}
+
+{% block page_heading %}Scan History{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>URL Scan History</h1>
+    <p>Monitor and review previously analyzed URLs and their detection results.</p>
+</div>
+
+<div class="history-summary">
+    <div class="stat-card">
+        <p>DISPLAYED RECORDS</p>
+        <h2>{{ records|length }}</h2>
+        <span>Matching scan records</span>
+    </div>
+</div>
+
+<div class="history-panel">
+
+    <form method="GET"
+          action="{{ url_for('history') }}"
+          class="history-filter"
+          id="history-filter-form">
+
+        <input
+            type="text"
+            id="history-search"
+            name="search"
+            placeholder="Search URL..."
+            value="{{ search_query }}"
+            list="url-suggestions"
+            autocomplete="off"
+        >
+
+        <datalist id="url-suggestions">
+            {% for record in records %}
+                <option value="{{ record.url }}">
+            {% endfor %}
+        </datalist>
+
+        <select name="type" id="history-type">
+
+            <option value="all" {% if filter_type == 'all' %}selected{% endif %}>
+                All Results
+            </option>
+
+            <option value="Phishing" {% if filter_type == 'Phishing' %}selected{% endif %}>
+                Phishing
+            </option>
+
+            <option value="Legitimate" {% if filter_type == 'Legitimate' %}selected{% endif %}>
+                Legitimate
+            </option>
+
+        </select>
+
+        <button type="submit" class="scan-button">
+            Apply Filters
+        </button>
+
+        <a href="{{ url_for('history') }}" class="reset-button">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>SI No.</th>
+                    {% if is_admin %}
+                        <th>Username</th>
+                    {% endif %}
+                    <th>Analyzed URL</th>
+                    <th>Prediction</th>
+                    <th>Risk Level</th>
+                    <th>Confidence</th>
+                    <th>Date & Time (IST)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    {% if is_admin %}
+                        <td>{{ record.display_username }}</td>
+                    {% endif %}
+
+                    <td class="url-cell">
+                        {{ record.url }}
+                    </td>
+
+                    <td>
+                        {% if record.prediction == "Phishing" %}
+                            <span class="status-badge phishing-badge">
+                                Phishing
+                            </span>
+                        {% else %}
+                            <span class="status-badge legitimate-badge">
+                                Legitimate
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ record.risk_level }}</td>
+
+                    <td>{{ record.confidence }}%</td>
+
+                    <td>
+                        <time class="scan-timestamp" datetime="{{ record.timestamp }}">
+                            {{ record.display_timestamp }}
+                        </time>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="{{ 7 if is_admin else 6 }}" class="empty-table">
+                        <h3>No Matching Records Found</h3>
+                        <p>Try another URL or change your filters.</p>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Convert UTC timestamps to Indian Standard Time
+    document.querySelectorAll(".scan-timestamp").forEach(function (element) {
+
+        const timestamp = element.getAttribute("datetime");
+        const date = new Date(timestamp);
+
+        if (!isNaN(date.getTime())) {
+            element.textContent = date.toLocaleString("en-IN", {
+                timeZone: "Asia/Kolkata",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+        }
+
+    });
+
+    const form = document.getElementById("history-filter-form");
+    const search = document.getElementById("history-search");
+    const type = document.getElementById("history-type");
+
+    let searchTimer;
+
+    search.addEventListener("input", function () {
+
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(function () {
+            form.requestSubmit();
+        }, 500);
+
+    });
+
+    type.addEventListener("change", function () {
+        form.requestSubmit();
+    });
+
+});
+</script>
+
+{% endblock %}

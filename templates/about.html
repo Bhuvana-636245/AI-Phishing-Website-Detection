@@ -1,0 +1,117 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}About | PhishGuard AI{% endblock %}
+{% block page_heading %}About{% endblock %}
+{% block content %}
+
+<section class="page-intro">
+    <div>
+        <h2>About PhishGuard AI</h2>
+        <p>AI-powered URL threat detection and security analysis platform.</p>
+    </div>
+</section>
+
+<section class="about-hero">
+    <h2>Making URL Security Smarter</h2>
+    <p>
+        PhishGuard AI is a machine-learning-based phishing URL detection
+        application designed to identify suspicious URLs and help users
+        understand potential online threats.
+    </p>
+</section>
+
+<section class="about-panel">
+
+    <h2>Project Overview</h2>
+    <p>
+        The application uses a Random Forest classification model to
+        analyze URL characteristics and classify submitted URLs as
+        phishing or legitimate.
+    </p>
+
+    <h2>Technology Stack</h2>
+
+    <div class="tech-grid">
+
+        <div class="tech-card">
+            <h3>Python</h3>
+            <p>Core programming and model integration.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Flask</h3>
+            <p>Backend framework and API development.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Machine Learning</h3>
+            <p>Random Forest classification algorithm.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>HTML & CSS</h3>
+            <p>Responsive frontend and dashboard design.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Pandas</h3>
+            <p>Feature processing and data handling.</p>
+        </div>
+
+        <div class="tech-card">
+            <h3>Scikit-learn</h3>
+            <p>Model training and prediction.</p>
+        </div>
+
+    </div>
+
+    <h2>Security Principles – CIA Triad</h2>
+
+    <div class="security-grid">
+
+        <div class="security-card">
+            <h3>Confidentiality</h3>
+            <p>
+                Protect sensitive information from unauthorized access.
+            </p>
+        </div>
+
+        <div class="security-card">
+            <h3>Integrity</h3>
+            <p>
+                Maintain accurate and reliable information during processing.
+            </p>
+        </div>
+
+        <div class="security-card">
+            <h3>Availability</h3>
+            <p>
+                Keep the application and its scanning functionality accessible.
+            </p>
+        </div>
+
+    </div>
+
+    <h2>How It Works</h2>
+
+    <div class="workflow-list">
+        <div>01. User submits a URL.</div>
+        <div>02. URL validation is performed.</div>
+        <div>03. Sixteen URL features are extracted.</div>
+        <div>04. Random Forest model analyzes the features.</div>
+        <div>05. Prediction and confidence are displayed.</div>
+        <div>06. Scan result is stored in scan history.</div>
+    </div>
+
+    <h2>Project Limitations</h2>
+    <p>
+        PhishGuard AI analyzes URL characteristics using its trained model.
+        It does not currently connect to external threat intelligence feeds
+        or guarantee detection of every phishing website.
+    </p>
+
+</section>
+
+{% endblock %}
+```

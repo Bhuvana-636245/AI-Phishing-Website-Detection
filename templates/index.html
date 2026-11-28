@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Cyber Threat Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+
+            <div>
+                <h2>PhishGuard <span>AI</span></h2>
+                <small>THREAT INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#scanner">URL Scanner</a>
+            <a href="#history">Scan History</a>
+            <a href="#threat-analysis">Threat Analysis</a>
+            <a href="#intelligence">Intelligence</a>
+        </nav>
+
+        <div class="menu-label">SYSTEM</div>
+
+        <nav class="sidebar-nav">
+            <a href="#api-docs">API Documentation</a>
+            <a href="#about">About Platform</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Detection Engine
+                <strong>Ready</strong>
+            </div>
+
+            <p>AI-Powered URL Security</p>
+            <small>Version 1.0</small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="top-label">SECURITY OPERATIONS CENTER</p>
+                <h2>Threat Intelligence Dashboard</h2>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                System Operational
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="dashboard-section">
+
+            <div class="welcome-section">
+
+                <div>
+                    <h1>Security Overview</h1>
+                    <p>
+                        Monitor and analyze potential phishing threats
+                        using machine learning.
+                    </p>
+                </div>
+
+                <a href="#scanner" class="primary-button">
+                    Scan a URL
+                </a>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-heading">ML MODEL</div>
+                    <h2>Random Forest</h2>
+                    <p>Detection Algorithm</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">FEATURES</div>
+                    <h2>16</h2>
+                    <p>URL Analysis Features</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">TRAINING DATA</div>
+                    <h2>101,218</h2>
+                    <p>Dataset Records</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">MODEL STATUS</div>
+                    <h2 class="green-text">Active</h2>
+                    <p>Model Loaded Successfully</p>
+                </div>
+
+            </div>
+
+
+            <!-- CIA TRIAD -->
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Security Overview</h2>
+                    <p>Core principles of information security</p>
+                </div>
+
+            </div>
+
+            <div class="security-grid">
+
+                <div class="security-card">
+                    <div class="security-icon">C</div>
+                    <h3>Confidentiality</h3>
+                    <p>
+                        Protect sensitive information from
+                        unauthorized access.
+                    </p>
+                    <span>Data Protection</span>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-icon">I</div>
+                    <h3>Integrity</h3>
+                    <p>
+                        Maintain the accuracy and reliability
+                        of information.
+                    </p>
+                    <span>Data Accuracy</span>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-icon">A</div>
+                    <h3>Availability</h3>
+                    <p>
+                        Ensure systems and information remain accessible.
+                    </p>
+                    <span>Service Availability</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- URL SCANNER -->
+
+        <section id="scanner" class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>URL Threat Scanner</h2>
+                    <p>
+                        Analyze a URL to identify potential phishing indicators.
+                    </p>
+                </div>
+
+                <span class="live-badge">AI SCANNER</span>
+
+            </div>
+
+
+            <div class="scanner-panel">
+
+                <div class="scanner-title">
+
+                    <div class="scanner-symbol">⌕</div>
+
+                    <div>
+                        <h3>Website Security Analysis</h3>
+                        <p>Enter a URL below to start the analysis.</p>
+                    </div>
+
+                </div>
+
+
+                <form method="POST" action="/" class="scanner-form">
+
+                    <input
+                        type="text"
+                        name="url"
+                        placeholder="https://example.com"
+                        maxlength="2048"
+                        autocomplete="url"
+                        required
+                    >
+
+                    <button type="submit">
+                        Analyze URL
+                    </button>
+
+                </form>
+
+
+                <div class="scanner-note">
+                    Analysis is performed on URL characteristics.
+                    Submitted websites are not opened or visited.
+                </div>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="error-box">
+
+                <strong>Scan Error</strong>
+
+                <p>{{ error }}</p>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- SCAN RESULT -->
+
+            {% if result %}
+
+            <div class="result-panel">
+
+                <div class="result-header">
+
+                    <div>
+                        <p class="result-label">URL ANALYSIS REPORT</p>
+                        <h2>Scan Result</h2>
+                    </div>
+
+                    {% if result.class_id == 0 %}
+
+                    <span class="result-status danger-status">
+                        PHISHING DETECTED
+                    </span>
+
+                    {% else %}
+
+                    <span class="result-status safe-status">
+                        CLASSIFIED AS LEGITIMATE
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- URL -->
+
+                <div class="result-url">
+
+                    <span>ANALYZED URL</span>
+
+                    <p>{{ result.url }}</p>
+
+                </div>
+
+
+                <!-- RESULT DETAILS -->
+
+                <div class="result-grid">
+
+                    <div class="result-item">
+                        <span>Prediction</span>
+                        <h3>{{ result.prediction }}</h3>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Risk Level</span>
+                        <h3>{{ result.risk_level }}</h3>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Model Confidence</span>
+                        <h3>{{ result.confidence }}%</h3>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Model Class</span>
+                        <h3>{{ result.class_id }}</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIDENCE BAR -->
+
+                <div class="confidence-track">
+
+                    <div class="confidence-fill"
+                         data-confidence="{{ result.confidence }}">
+                    </div>
+
+                </div>
+
+
+                <p class="result-disclaimer">
+                    Model confidence represents the model's prediction
+                    confidence, not a guarantee that the website is safe.
+                    Verify suspicious websites using additional security
+                    checks before interacting with them.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- THREAT ANALYSIS -->
+
+        <section id="threat-analysis" class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Threat Analysis</h2>
+                    <p>Understand how the detection engine analyzes URLs.</p>
+                </div>
+
+            </div>
+
+
+            <div class="analysis-grid">
+
+                <div class="analysis-card">
+                    <h3>URL Structure Analysis</h3>
+                    <p>
+                        Examines URL length, domain structure, subdomains,
+                        query parameters and path characteristics.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>Suspicious Indicators</h3>
+                    <p>
+                        Examines IP addresses, unusual characters,
+                        numeric patterns and suspicious file extensions.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>Machine Learning Prediction</h3>
+                    <p>
+                        Uses a trained Random Forest classifier to predict
+                        whether a URL belongs to the phishing or
+                        legitimate class.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCAN HISTORY -->
+
+        <section id="history" class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Scan History</h2>
+                    <p>Previous scan records will appear here.</p>
+                </div>
+
+            </div>
+
+
+            <div class="placeholder-panel">
+
+                <div class="placeholder-icon">H</div>
+
+                <h3>Scan History Not Available Yet</h3>
+
+                <p>
+                    Database integration is required to store and
+                    display previous URL scans.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- THREAT INTELLIGENCE -->
+
+        <section id="intelligence" class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Threat Intelligence</h2>
+                    <p>Security intelligence and threat information.</p>
+                </div>
+
+            </div>
+
+
+            <div class="placeholder-panel">
+
+                <div class="placeholder-icon">T</div>
+
+                <h3>Threat Intelligence Integration</h3>
+
+                <p>
+                    External reputation checks and threat feeds
+                    have not been integrated yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- API DOCUMENTATION -->
+
+        <section id="api-docs" class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>API Documentation</h2>
+                    <p>Integration information for developers.</p>
+                </div>
+
+            </div>
+
+
+            <div class="placeholder-panel">
+
+                <div class="placeholder-icon">API</div>
+
+                <h3>API Documentation Coming Soon</h3>
+
+                <p>
+                    A public API has not been implemented yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section id="about" class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>About PhishGuard AI</h2>
+                    <p>AI-powered phishing URL detection platform.</p>
+                </div>
+
+            </div>
+
+
+            <div class="about-panel">
+
+                <h3>Intelligent URL Threat Detection</h3>
+
+                <p>
+                    PhishGuard AI is a machine-learning-based security
+                    application designed to identify potential phishing
+                    URLs by analyzing URL characteristics.
+                </p>
+
+
+                <div class="technology-tags">
+
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>Machine Learning</span>
+                    <span>Random Forest</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <h3>PhishGuard <span>AI</span></h3>
+
+            <p>AI-Powered URL Threat Detection</p>
+
+            <p class="footer-note">
+                Machine-learning predictions are not a guarantee
+                of website safety.
+            </p>
+
+            <div class="footer-cia">
+                Confidentiality | Integrity | Availability
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CONFIDENCE BAR SCRIPT -->
+
+<script>
+
+document.querySelectorAll(".confidence-fill").forEach(function (bar) {
+
+    const confidence = Number(bar.dataset.confidence);
+
+    if (Number.isFinite(confidence)) {
+
+        const safeConfidence = Math.max(0, Math.min(100, confidence));
+
+        bar.style.width = safeConfidence + "%";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

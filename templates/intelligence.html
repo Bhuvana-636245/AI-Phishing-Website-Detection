@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Intelligence | PhishGuard AI{% endblock %}
+
+{% block page_heading %}Threat Intelligence{% endblock %}
+
+{% block content %}
+
+<style>
+.intel-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.intel-heading {
+    margin-bottom: 4px;
+}
+
+.intel-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.intel-banner {
+    background: linear-gradient(120deg, #10243e, #174b78, #216da5);
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.intel-banner h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.intel-banner p {
+    color: #dbeafe;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.intel-status {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 10px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.intel-section-title {
+    color: #172b4d;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.intel-section-description {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.intel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.intel-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.intel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.08);
+}
+
+.intel-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.intel-number {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #eaf2fb;
+    color: #174b78;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.intel-card h3 {
+    color: #172b4d;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.intel-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.intel-severity {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.severity-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.severity-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.severity-low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.severity-critical {
+    background: #7f1d1d;
+    color: white;
+}
+
+.intel-info-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.intel-info-panel h3 {
+    color: #172b4d;
+    margin-bottom: 12px;
+}
+
+.intel-info-panel p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.intel-source-label {
+    display: inline-block;
+    margin-top: 15px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+    .intel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intel-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+
+<div class="intel-page">
+
+    <section class="intel-heading">
+        <p>
+            Understand common phishing techniques, malicious URL patterns
+            and web-based security threats.
+        </p>
+    </section>
+
+    <section class="intel-banner">
+        <div>
+            <h2>URL Threat Knowledge Base</h2>
+            <p>
+                Explore common cyber threats that target users through
+                suspicious links and deceptive websites. Learn how these
+                techniques work and why URL analysis is important.
+            </p>
+        </div>
+
+        <span class="intel-status">Educational Information</span>
+    </section>
+
+    <section>
+
+        <h2 class="intel-section-title">Common URL-Based Threats</h2>
+
+        <p class="intel-section-description">
+            Security reference for understanding suspicious online activity.
+        </p>
+
+        <div class="intel-grid">
+
+            {% for threat in threats %}
+
+            <article class="intel-card">
+
+                <div class="intel-card-top">
+
+                    <span class="intel-number">
+                        {{ "%02d"|format(loop.index) }}
+                    </span>
+
+                    <span class="intel-severity severity-{{ threat.severity|lower }}">
+                        {{ threat.severity }}
+                    </span>
+
+                </div>
+
+                <h3>{{ threat.name }}</h3>
+
+                <p>{{ threat.description }}</p>
+
+            </article>
+
+            {% else %}
+
+            <article class="intel-card">
+                <h3>No threat information available</h3>
+                <p>Threat reference information has not been configured.</p>
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="intel-info-panel">
+
+        <h3>About This Intelligence Data</h3>
+
+        <p>
+            This section currently contains built-in educational information.
+            It helps users understand common URL-based threats and phishing
+            techniques.
+        </p>
+
+        <p>
+            Live threat feeds, external blocklists and third-party URL
+            reputation services are not currently integrated into
+            PhishGuard AI.
+        </p>
+
+        <span class="intel-source-label">
+            SOURCE: BUILT-IN KNOWLEDGE BASE
+        </span>
+
+    </section>
+
+</div>
+
+{% endblock %}
