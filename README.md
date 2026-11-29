@@ -8,6 +8,24 @@ The application provides separate administrator and regular user accounts, URL s
 ## Application Screenshot
 
 ![PhishGuard AI Dashboard](dashboard.png)
+## URL Scanner
+
+### 1. URL Scanner Input
+![URL Scanner](screenshots/url-scanner.png)
+
+### 2. Machine Learning Prediction Result
+![Prediction Result](screenshots/prediction-result.png)
+
+### 3. Google Safe Browsing Analysis
+![Safe Browsing](screenshots/safe-browsing.png)
+
+## Scan History
+
+### 4. User Scan History
+![User History](screenshots/user-history.png)
+
+### 5. Admin Scan History
+![Admin History](screenshots/admin-history.png)
 
 
 ## 1. Project Overview
