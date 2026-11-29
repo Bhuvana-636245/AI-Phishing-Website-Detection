@@ -5,6 +5,10 @@ PhishGuard AI is a machine learning-based web application designed to identify p
 The application provides separate administrator and regular user accounts, URL scanning, scan history, threat analysis, and security monitoring.
 
 **Live Website:** https://ai-phishing-website-detection-c7ax.onrender.com
+## Application Screenshot
+
+![PhishGuard AI Dashboard](dashboard.png)
+
 
 ## 1. Project Overview
 
