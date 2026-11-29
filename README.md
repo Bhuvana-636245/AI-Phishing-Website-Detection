@@ -4,13 +4,15 @@ PhishGuard AI is a machine learning-based web application designed to identify p
 
 The application provides separate administrator and regular user accounts, URL scanning, scan history, threat analysis, and security monitoring.
 
+**Live Website:** https://ai-phishing-website-detection-c7ax.onrender.com
+
 ## 1. Project Overview
 
 Phishing websites are designed to trick users into sharing sensitive information such as login credentials and personal details.
 
 PhishGuard AI helps identify potentially harmful websites by analyzing URL characteristics and applying a trained machine learning model.
 
-The application provides a web-based interface where users can submit URLs and view their scan results.
+Users can submit URLs through the web interface and view their scan results.
 
 ## 2. Features
 
@@ -26,11 +28,11 @@ The application provides a web-based interface where users can submit URLs and v
 - Extracts URL-based features.
 - Predicts whether a URL is potentially phishing or legitimate.
 - Displays prediction results, confidence, and risk information.
-- Integrates Google Safe Browsing for additional threat checking.
+- Google Safe Browsing integration for additional threat checking.
 
 ### Scan History
 - Stores URL scanning records in MongoDB.
-- Allows regular users to view their own scan history.
+- Allows users to view their own scan history.
 - Allows administrators to view scan records from different users.
 - Displays usernames associated with scan records.
 
@@ -48,7 +50,7 @@ The application provides a web-based interface where users can submit URLs and v
 | Flask | Web application framework |
 | HTML | Web page structure |
 | CSS | User interface styling |
-| MongoDB | Database management |
+| MongoDB Atlas | Database management |
 | PyMongo | MongoDB connectivity |
 | Scikit-learn | Machine learning |
 | Random Forest | URL classification |
@@ -57,6 +59,8 @@ The application provides a web-based interface where users can submit URLs and v
 | Flask-Bcrypt | Password hashing |
 | Flask-WTF | CSRF protection |
 | Flask-Limiter | Login rate limiting |
+| Waitress | Production WSGI server |
+| Render | Application deployment |
 | Google Safe Browsing API | Additional website threat checking |
 | mkcert | Local HTTPS certificate generation |
 
@@ -131,6 +135,7 @@ AI-Phishing-Website-Detection/
 ├── train_model.py
 ├── test_model.py
 ├── web_app.py
+├── run_server.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
@@ -138,8 +143,6 @@ AI-Phishing-Website-Detection/
 ```
 
 ## 6. Installation and Setup
-
-Follow these steps to run the project locally.
 
 ### Step 1: Clone the Repository
 
@@ -159,7 +162,7 @@ cd AI-Phishing-Website-Detection
 python -m venv venv
 ```
 
-Activate the virtual environment in Windows PowerShell:
+Activate it in Windows PowerShell:
 
 ```powershell
 venv\Scripts\Activate.ps1
@@ -169,9 +172,6 @@ venv\Scripts\Activate.ps1
 
 ```bash
 python -m pip install --upgrade pip
-```
-
-```bash
 pip install -r requirements.txt
 ```
 
@@ -183,9 +183,9 @@ Use `.env.example` as a reference and configure the required values:
 
 ```env
 FLASK_SECRET_KEY=replace_with_a_random_secret_key
-MONGO_URI=mongodb://localhost:27017/
+MONGO_URI=your_mongodb_connection_string
 ADMIN_EMAIL=admin@example.com
-GOOGLE_SAFE_BROWSING_API_KEY=replace_with_your_api_key
+GOOGLE_SAFE_BROWSING_API_KEY=your_api_key
 COOKIE_SECURE=true
 ```
 
@@ -194,7 +194,7 @@ Replace the example values with your own configuration.
 **Important:**
 - Use a valid MongoDB connection string.
 - Configure a strong Flask secret key.
-- Provide a valid Google Safe Browsing API key if using that integration.
+- Provide a Google Safe Browsing API key if using that integration.
 - Never upload your actual `.env` file to GitHub.
 
 The application uses the MongoDB database named `PhishGuardAI`.
@@ -203,7 +203,7 @@ The application uses the MongoDB database named `PhishGuardAI`.
 
 The application supports HTTPS during local development using mkcert.
 
-Install mkcert on your system and run:
+Install mkcert and run:
 
 ```powershell
 mkcert -install
@@ -215,13 +215,11 @@ Create the certificate directory:
 New-Item -ItemType Directory -Force -Path certs
 ```
 
-Generate the local certificates:
+Generate local certificates:
 
 ```powershell
 mkcert -cert-file certs/localhost.pem -key-file certs/localhost-key.pem localhost 127.0.0.1 ::1
 ```
-
-The generated certificates are stored inside the `certs` directory.
 
 ### Step 6: Create the Administrator Account
 
@@ -231,23 +229,42 @@ Run:
 flask --app web_app create-admin
 ```
 
-Follow the prompts to configure the administrator username and password.
+Follow the prompts to configure the administrator account.
 
 The administrator email must match the configured `ADMIN_EMAIL`.
 
-### Step 7: Run the Application
-
-Start the Flask application:
+### Step 7: Run the Application Locally
 
 ```bash
 python web_app.py
 ```
 
-Open the application in your browser:
+Open the application:
 
 `https://127.0.0.1:5001`
 
-## 7. Application Modules
+## 7. Production Deployment
+
+PhishGuard AI is deployed using Render and connected to its GitHub repository.
+
+**Live Application:**
+
+https://ai-phishing-website-detection-c7ax.onrender.com
+
+### Deployment Configuration
+
+| Setting | Configuration |
+|---|---|
+| Hosting Platform | Render |
+| Repository | GitHub |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `python run_server.py` |
+| Production Server | Waitress |
+| Database | MongoDB Atlas |
+
+Sensitive environment variables are configured through the Render dashboard and are not stored in the public repository.
+
+## 8. Application Modules
 
 | Module | Description |
 |---|---|
@@ -259,22 +276,21 @@ Open the application in your browser:
 | API Documentation | Provides information about the scanning API. |
 | About | Displays project information. |
 
-## 8. Database
+## 9. Database
 
-The application uses MongoDB with the database name:
+The application uses MongoDB Atlas with the database name:
 
 `PhishGuardAI`
 
-The database manages information related to:
+The confirmed collections include:
 
-- User accounts
-- URL scan history
-- Threat reports
-- Security alerts
+- `users` – Stores user account information.
+- `scan_history` – Stores URL scanning records.
+- `app_metadata` – Stores application metadata.
 
-User account information and scan records are managed through the database.
+The application uses MongoDB to manage user accounts and scan history.
 
-## 9. Security Measures
+## 10. Security Measures
 
 PhishGuard AI incorporates several security measures:
 
@@ -284,20 +300,20 @@ PhishGuard AI incorporates several security measures:
 - Secure session cookie configuration.
 - Environment-based configuration for sensitive values.
 - Role-based access control.
-- HTTPS support for local development.
+- HTTPS support.
 - Protection of authenticated application pages.
 
-The built-in Flask development server is intended for local development and testing, not production deployment.
+Waitress is used as the production WSGI server instead of Flask's development server.
 
-## 10. Future Enhancements
+## 11. Future Enhancements
 
 - Improve phishing detection using additional datasets.
 - Enhance model performance and evaluation.
 - Add more threat intelligence sources.
 - Improve reporting and visualization.
-- Deploy the application using a production-ready hosting environment.
+- Expand automated testing and monitoring.
 
-## 11. Disclaimer
+## 12. Disclaimer
 
 PhishGuard AI is developed for educational and research purposes.
 
@@ -305,7 +321,7 @@ The application provides automated URL analysis to help identify potentially sus
 
 Users should exercise caution when accessing unfamiliar websites and sharing sensitive information.
 
-## 12. Author
+## 13. Author
 
 **Bhuvana G N**
 
