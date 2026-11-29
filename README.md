@@ -11,21 +11,21 @@ The application provides separate administrator and regular user accounts, URL s
 ## URL Scanner
 
 ### 1. URL Scanner Input
-![URL Scanner](screenshots/url-scanner.png)
+![URL Scanner](url-scanner.png)
 
 ### 2. Machine Learning Prediction Result
-![Prediction Result](screenshots/prediction-result.png)
+![Prediction Result](prediction-result.png)
 
 ### 3. Google Safe Browsing Analysis
-![Safe Browsing](screenshots/safe-browsing.png)
+![Safe Browsing](safe-browsing.png)
 
 ## Scan History
 
 ### 4. User Scan History
-![User History](screenshots/user-history.png)
+![User History](user-history.png)
 
 ### 5. Admin Scan History
-![Admin History](screenshots/admin-history.png)
+![Admin History](admin-history.png)
 
 
 ## 1. Project Overview
