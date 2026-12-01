@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Analysis | PhishGuard AI{% endblock %}
+
+{% block page_heading %}Threat Analysis{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <div>
+        <h2>Threat Analysis Overview</h2>
+        <p>Monitor phishing detection results and analyze URL scan statistics.</p>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <span>Total Scans</span>
+        <h2>{{ stats.total }}</h2>
+        <p>Recorded URL scans</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Phishing Detected</span>
+        <h2>{{ stats.phishing }}</h2>
+        <p>URLs classified as phishing</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Legitimate Detected</span>
+        <h2>{{ stats.legitimate }}</h2>
+        <p>URLs classified as legitimate</p>
+    </div>
+
+</section>
+
+<!-- DETECTION DISTRIBUTION -->
+<section class="analysis-panel">
+
+    <h3>Detection Distribution</h3>
+
+    <p class="section-description">
+        Breakdown of phishing and legitimate predictions from recorded scans.
+    </p>
+
+    {% if stats.total > 0 %}
+
+    <div class="analysis-item">
+
+        <div class="analysis-label">
+            <span>Phishing</span>
+            <strong>{{ stats.phishing_percentage }}%</strong>
+        </div>
+
+        <progress
+            class="threat-progress"
+            value="{{ stats.phishing_percentage }}"
+            max="100">
+        </progress>
+
+    </div>
+
+    <div class="analysis-item">
+
+        <div class="analysis-label">
+            <span>Legitimate</span>
+            <strong>{{ stats.legitimate_percentage }}%</strong>
+        </div>
+
+        <progress
+            class="legitimate-progress"
+            value="{{ stats.legitimate_percentage }}"
+            max="100">
+        </progress>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-message">
+        No scan data available yet.
+        Scan your first URL to generate analysis statistics.
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!-- ANALYSIS INFORMATION -->
+<section class="analysis-note">
+
+    <h3>Analysis Information</h3>
+
+    <p>
+        These statistics are calculated from URL scan records stored
+        by PhishGuard AI.
+    </p>
+
+    <p>
+        The results represent machine-learning predictions and are
+        not confirmed real-world threat intelligence.
+    </p>
+
+    <p>
+        A URL classified as legitimate is not guaranteed to be safe.
+        Always verify suspicious links before opening them.
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}URL Scanner | PhishGuard AI{% endblock %}
+
+{% block page_heading %}URL Scanner{% endblock %}
+
+{% block content %}
+
+<div class="scanner-panel">
+
+    <h1>Phishing URL Detection</h1>
+
+    <p>Enter a URL to analyze it using our Random Forest machine learning model and Google Safe Browsing.</p>
+
+    <form method="POST" action="{{ url_for('scanner') }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="url">Enter URL</label>
+
+        <input
+            type="text"
+            id="url"
+            name="url"
+            placeholder="https://example.com"
+            value="{{ scanned_url or '' }}"
+            maxlength="2048"
+            required
+        >
+
+        <button type="submit" class="scan-button">
+            Analyze URL
+        </button>
+
+    </form>
+
+    {% if error %}
+    <div class="error-panel">
+        <h3>Scan Error</h3>
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+
+{% if result %}
+
+<div class="result-panel">
+
+    <p class="top-label">URL ANALYSIS REPORT</p>
+
+    <h2>Scan Result</h2>
+
+    <h3 class="result-heading">{{ result.prediction }}</h3>
+
+    <div class="result-details">
+
+        <div>
+            <p>Analyzed URL</p>
+            <h4>{{ result.url }}</h4>
+        </div>
+
+        <div>
+            <p>Prediction</p>
+            <h3>{{ result.prediction }}</h3>
+        </div>
+
+        <div>
+            <p>Risk Level</p>
+            <h3>{{ result.risk_level }}</h3>
+        </div>
+
+        <div>
+            <p>Model Confidence</p>
+            <h3>{{ result.confidence }}%</h3>
+        </div>
+
+        <div>
+            <p>Model Class</p>
+            <h3>{{ result.class_id }}</h3>
+        </div>
+
+    </div>
+
+    <p class="result-note">
+        Model predictions are estimates and do not guarantee that a URL is safe.
+    </p>
+
+</div>
+
+
+<!-- GOOGLE SAFE BROWSING RESULT -->
+
+<div class="result-panel">
+
+    <p class="top-label">EXTERNAL THREAT INTELLIGENCE</p>
+
+    <h2>Google Safe Browsing Analysis</h2>
+
+    {% if result.google_safe_browsing %}
+
+        <h3 class="result-heading">
+            {{ result.google_safe_browsing.status }}
+        </h3>
+
+        <div class="result-details">
+
+            <div>
+                <p>Service</p>
+                <h3>Google Safe Browsing</h3>
+            </div>
+
+            <div>
+                <p>Check Status</p>
+                <h3>{{ result.google_safe_browsing.status }}</h3>
+            </div>
+
+            <div>
+                <p>Threat Types</p>
+
+                {% if result.google_safe_browsing.threat_types %}
+                    {% for threat in result.google_safe_browsing.threat_types %}
+                        <h4>{{ threat }}</h4>
+                    {% endfor %}
+                {% else %}
+                    <h4>None reported</h4>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <p class="result-note">
+            {{ result.google_safe_browsing.message }}
+        </p>
+
+        {% if result.google_safe_browsing.status == "No known match" %}
+
+            <p class="result-note">
+                No matching known threat was found in Google's checked lists at the time of scanning.
+                This does not guarantee that the URL is completely safe.
+            </p>
+
+        {% elif result.google_safe_browsing.status == "Known unsafe match" %}
+
+            <p class="result-note">
+                Google Safe Browsing identified this URL as a known threat.
+                Avoid visiting this URL.
+            </p>
+
+        {% endif %}
+
+    {% else %}
+
+        <p class="result-note">
+            Google Safe Browsing information is unavailable for this scan.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

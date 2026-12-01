@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="7EC4ZnD2TqxIIOcghADF_iEbgaREl786W_H0n7-Soak" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PhishGuard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-brand-panel">
+            <div class="auth-brand">PhishGuard <span>AI</span></div>
+
+            <div>
+                <h1>Secure Access to Your Threat Intelligence Workspace</h1>
+                <p>Sign in to scan URLs, review phishing detection results, and manage your security analysis history.</p>
+                <div class="auth-security-note">
+                    <strong>Security Operations</strong><br>
+                    AI-powered URL threat detection with confidentiality, integrity, and availability in mind.
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-form-panel">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Enter your account details to continue.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="auth-alert {% if category == 'success' %}success{% endif %}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form class="auth-form" method="POST" action="{{ url_for('login') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div>
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-submit">Sign In</button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create an account</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | PhishGuard AI{% endblock %}
+
+{% block content %}
+
+{% set phishing_percentage = (stats.phishing / stats.total * 100) if stats.total else 0 %}
+{% set legitimate_percentage = (stats.legitimate / stats.total * 100) if stats.total else 0 %}
+
+<!-- Dashboard Hero -->
+<section class="dashboard-hero">
+    <div>
+        <span class="dashboard-eyebrow">SECURITY OPERATIONS CENTER</span>
+        <h1>Threat Intelligence Dashboard</h1>
+        <p>
+            Monitor URL security, review detection activity and identify
+            potential phishing threats.
+        </p>
+
+        <a href="{{ url_for('scanner') }}" class="dashboard-action">
+            + Analyze a URL
+        </a>
+    </div>
+
+    <div class="dashboard-hero-status">
+        <span class="status-indicator"></span>
+        <span>Detection System Active</span>
+        <small>Random Forest Model</small>
+    </div>
+</section>
+
+<!-- Dashboard Metrics -->
+<section class="dashboard-metrics">
+
+    <div class="dashboard-metric">
+        <span class="metric-label">TOTAL SCANS</span>
+        <h2>{{ stats.total }}</h2>
+        <p>URLs analyzed</p>
+    </div>
+
+    <div class="dashboard-metric metric-danger">
+        <span class="metric-label">PHISHING DETECTED</span>
+        <h2>{{ stats.phishing }}</h2>
+        <p>Potential threats identified</p>
+    </div>
+
+    <div class="dashboard-metric metric-success">
+        <span class="metric-label">LEGITIMATE URLS</span>
+        <h2>{{ stats.legitimate }}</h2>
+        <p>Classified as legitimate</p>
+    </div>
+
+    <div class="dashboard-metric">
+        <span class="metric-label">ML FEATURES</span>
+        <h2>16</h2>
+        <p>URL characteristics analyzed</p>
+    </div>
+
+</section>
+
+<!-- Detection Overview -->
+<section class="dashboard-main-grid">
+
+    <div class="dashboard-panel">
+
+        <div class="dashboard-panel-heading">
+            <div>
+                <h2>Detection Overview</h2>
+                <p>Distribution of analyzed URLs</p>
+            </div>
+            <span class="panel-tag">SCAN DATA</span>
+        </div>
+
+        {% if stats.total > 0 %}
+
+        <div class="detection-overview">
+
+            <div class="detection-row">
+                <div>
+                    <span>Phishing URLs</span>
+                    <strong>{{ stats.phishing }}</strong>
+                </div>
+
+                <div class="overview-track">
+                    <div class="overview-fill phishing-fill"
+                         style="width: {{ phishing_percentage }}%;">
+                    </div>
+                </div>
+
+                <small>{{ "%.1f"|format(phishing_percentage) }}%</small>
+            </div>
+
+            <div class="detection-row">
+                <div>
+                    <span>Legitimate URLs</span>
+                    <strong>{{ stats.legitimate }}</strong>
+                </div>
+
+                <div class="overview-track">
+                    <div class="overview-fill legitimate-fill"
+                         style="width: {{ legitimate_percentage }}%;">
+                    </div>
+                </div>
+
+                <small>{{ "%.1f"|format(legitimate_percentage) }}%</small>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="dashboard-empty">
+            <h3>No scan data available</h3>
+            <p>Analyze your first URL to generate detection statistics.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Detection Engine -->
+    <div class="dashboard-panel model-panel">
+
+        <div class="dashboard-panel-heading">
+            <div>
+                <h2>Detection Engine</h2>
+                <p>Machine learning configuration</p>
+            </div>
+        </div>
+
+        <div class="model-information">
+            <span>MODEL</span>
+            <h3>Random Forest</h3>
+        </div>
+
+        <div class="model-detail">
+            <span>Algorithm</span>
+            <strong>Supervised Learning</strong>
+        </div>
+
+        <div class="model-detail">
+            <span>Input Features</span>
+            <strong>16 URL Features</strong>
+        </div>
+
+        <div class="model-detail">
+            <span>Classification</span>
+            <strong>Binary Classification</strong>
+        </div>
+
+        <div class="model-detail">
+            <span>Dataset Records</span>
+            <strong>101,218</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Recent Scan Activity -->
+<section class="dashboard-panel recent-activity">
+
+    <div class="dashboard-panel-heading">
+        <div>
+            <h2>Recent Scan Activity</h2>
+            <p>Latest URL detection results</p>
+        </div>
+
+        <a href="{{ url_for('history') }}" class="view-history">
+            View Scan History →
+        </a>
+    </div>
+
+    {% if recent_scans %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Prediction</th>
+                    <th>Risk Level</th>
+                    <th>Confidence</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for scan in recent_scans %}
+                <tr>
+                    <td class="url-cell">{{ scan.url }}</td>
+
+                    <td>
+                        {% if scan.prediction == "Phishing" %}
+                            <span class="status-badge phishing-badge">
+                                Phishing
+                            </span>
+                        {% else %}
+                            <span class="status-badge legitimate-badge">
+                                Legitimate
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ scan.risk_level }}</td>
+                    <td>{{ "%.2f"|format(scan.confidence) }}%</td>
+                    <td>{{ scan.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="dashboard-empty">
+        <h3>No recent activity</h3>
+        <p>Your URL scan results will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!-- CIA Triad -->
+<section class="dashboard-panel cia-panel">
+
+    <div class="dashboard-panel-heading">
+        <div>
+            <h2>Security Principles</h2>
+            <p>Core principles of information security</p>
+        </div>
+        <span class="panel-tag">CIA TRIAD</span>
+    </div>
+
+    <div class="cia-grid">
+
+        <div class="cia-card">
+            <span class="cia-letter">C</span>
+            <h3>Confidentiality</h3>
+            <p>Protect sensitive information from unauthorized access.</p>
+        </div>
+
+        <div class="cia-card">
+            <span class="cia-letter">I</span>
+            <h3>Integrity</h3>
+            <p>Maintain the accuracy and reliability of information.</p>
+        </div>
+
+        <div class="cia-card">
+            <span class="cia-letter">A</span>
+            <h3>Availability</h3>
+            <p>Ensure systems and information remain accessible.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
